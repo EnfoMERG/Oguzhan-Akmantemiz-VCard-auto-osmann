@@ -1,0 +1,93 @@
+.wallet-background {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background:
+        radial-gradient(
+            circle at center,
+            #292929 0%,
+            #0b0b0b 50%,
+            #000000 100%
+        );
+    transition:
+        opacity 0.6s ease,
+        visibility 0.6s ease;
+}
+
+.digital-card-shimmer {
+    box-shadow: 0 0 14px transparent, 0 3px 9px transparent, inset 0 1px transparent;
+    transition: box-shadow 0.75s ease-out, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.digital-card-shimmer::after {
+    content: "";
+    position: absolute;
+    z-index: 20;
+    top: 0;
+    left: -100%;
+    width: 45%;
+    height: 100%;
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255, 255, 255, 0.25),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+    pointer-events: none;
+}
+
+body:not(.wallet-active) .vcard-content.visible .digital-card-text {
+    animation: brightenCardText 0.6s ease-out 1.2s forwards;
+}
+
+@keyframes brightenCardText {
+    from {
+        color: rgba(255, 255, 255, 0.35);
+        text-shadow: 0 0 0 rgba(255, 255, 255, 0);
+    }
+
+    to {
+        color: rgba(255, 255, 255, 0.85);
+        text-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+    }
+}
+
+body:not(.wallet-active) .vcard-content.visible .digital-card-shimmer {
+    animation: brightenCardBadge 0.6s ease-out 1.2s forwards;
+    box-shadow: 0 0 14px #ffffff24, 0 3px 9px #0000008c, inset 0 1px #ffffff12;
+}
+
+@keyframes brightenCardBadge {
+    from {
+        background-color: rgba(255, 255, 255, 0.05);
+        border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    to {
+        background-color: rgba(0, 0, 0, 0.4);
+        border-color: rgba(255, 255, 255, 0.4);
+    }
+}
+
+/* The wallet stays active until the card reaches its full size. */
+body:not(.wallet-active) .vcard-content.visible .digital-card-shimmer::after {
+    animation: shimmer 1.2s ease-out forwards;
+}
+
+@keyframes shimmer {
+    from {
+        left: -100%;
+    }
+
+    to {
+        left: 150%;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    body:not(.wallet-active) .vcard-content.visible .digital-card-shimmer::after {
+        animation: none;
+    }
+}
